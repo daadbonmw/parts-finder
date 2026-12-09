@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parts Finder</title>
-<meta name="claude:search" content="A search launcher for Toyota, Nissan and Mitsubishi 4x4 and classic car parts, from Land Cruiser and Patrol to Supra and Skyline. Pick the car, year, trim and part, look up the exact part number by chassis number (VIN), and it builds ready searches for about 60 sites including Alibaba and AliExpress, from eBay in many countries, Yahoo Auctions Japan, Mercari and Rakuten to Haraj, OpenSooq, Kleinanzeigen, Marktplaats and Partsouq, in English, Japanese, Arabic and German. Searches are grouped by region with drive-side warnings, plus a copyable command for an automatic eBay search script. A multi-site meta search for car parts.">
+<meta name="claude:search" content="A search launcher for Toyota, Nissan and Mitsubishi 4x4 and classic car parts, from Land Cruiser and Patrol to Supra and Skyline. Pick the car, year, trim, chassis code and part, look up the exact part number by chassis number (VIN), and it builds ready searches for about 60 sites including Alibaba and AliExpress, from eBay in many countries, Yahoo Auctions Japan, Mercari and Rakuten to Haraj, OpenSooq, Kleinanzeigen, Marktplaats and Partsouq, in English, Japanese, Arabic and German. Searches are grouped by region with drive-side warnings, plus a copyable command for an automatic eBay search script. A multi-site meta search for car parts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -27,13 +27,16 @@ h1{font:700 clamp(36px,5vw,52px)/1.05 "Barlow Condensed",system-ui,sans-serif;le
 pre{margin:10px 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 label,.lab{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
 .slip>label:first-child{margin-top:0}
-select,input[type=text]{width:100%;font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+select,input[type=text],input[type=search]{width:100%;font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
 select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .words{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 h2{font:600 22px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:0 0 4px}
 .hint{font-size:14px;color:var(--mute);margin:0}
 .tip{margin-top:6px}.tip:empty{display:none}.tip a{color:var(--acc);font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips:empty{display:none}
+.chips button{min-height:36px;padding:0 10px;font-size:14px;border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .wl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
 .wl span{font-size:14px;font-weight:600}
 .wl input{min-height:42px;padding:8px 10px}
@@ -56,6 +59,11 @@ button:hover{background:var(--ink);color:var(--bg)}
 .w{color:var(--warn);background:var(--warnbg);border-color:transparent;white-space:normal;line-height:1.25}
 a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;white-space:nowrap}
 a.go:hover{filter:brightness(1.08)}
+#q{font-size:18px;min-height:52px;border:2px solid var(--ink)}
+.big{font-size:17px;margin-top:0}
+.fh{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.filt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 14px}
+.filt .chips{margin:0}.filt select{width:auto;min-height:36px;padding:4px 10px;font-size:14px}
 .empty{padding:28px 0;color:var(--mute);border-top:2px solid var(--ink)}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.slip{position:static}}
@@ -65,28 +73,33 @@ a.go:hover{filter:brightness(1.08)}
 <body>
 <div class="wrap">
 <h1>Parts Finder</h1>
-<p class="lede">Pick the car and the part, or paste a part number. Every search below is built in the right language for that site, with a warning where a part may not fit a GCC car.</p>
+<p class="lede">Type the part you need, in English, Arabic or Japanese, or paste a part number. The filters narrow it to your car. Every search below is built in the right language for that site, with a warning where a part may not fit a GCC car.</p>
 <div class="grid">
-<form class="slip" id="f" autocomplete="off">
+<form class="slip" id="f" autocomplete="off" role="search">
+<label for="q" class="big">Search for a part</label>
+<input type="search" id="q" list="plist" placeholder="e.g. clutch kit, طبلون, 31250-0W031" spellcheck="false" enterkeyhint="search">
+<datalist id="plist"></datalist>
+<p class="hint tip" id="phint"></p>
+<h2 class="fh">Filters</h2>
 <label for="car">Car</label>
 <select id="car"></select>
-<div id="carBox" hidden><label for="carOther">Car name and chassis code</label><input type="text" id="carOther" placeholder="e.g. Toyota Cressida MX73"></div>
+<div id="carBox" hidden><label for="carOther">Car name</label><input type="text" id="carOther" placeholder="e.g. Toyota Cressida"></div>
+<label for="cc">Chassis code (optional, how parts sellers list cars)</label>
+<input type="text" id="cc" placeholder="e.g. FZJ100" autocapitalize="characters" spellcheck="false">
+<div class="chips" id="ccs" role="group" aria-label="Common chassis codes for this car"></div>
 <div class="two"><div><label for="yr">Year</label><input type="text" id="yr" inputmode="numeric" placeholder="2007"></div><div><label for="ver">Trim or engine</label><input type="text" id="ver" placeholder="e.g. GXR 1FZ-FE manual"></div></div>
-<label for="part">Part</label>
-<select id="part"></select>
-<div id="partBox" hidden><label for="partOther">Part name in English</label><input type="text" id="partOther" placeholder="e.g. sun visor"></div>
-<p class="hint tip" id="phint"></p>
-<label for="vin">Chassis number (VIN), for the exact part number</label>
-<input type="text" id="vin" placeholder="17 characters, on the mulkiya" autocapitalize="characters" spellcheck="false">
-<p class="hint tip" id="vinh"></p>
-<label for="pn">Part number (the most exact search)</label>
-<input type="text" id="pn" placeholder="e.g. copied from Partsouq">
 <label for="qual">Quality</label>
 <select id="qual"></select>
 <p class="hint tip" id="qhint"></p>
 <div class="words">
+<h2>Find the exact part number</h2>
+<label for="vin">Chassis number (VIN)</label>
+<input type="text" id="vin" placeholder="17 characters, on the mulkiya" autocapitalize="characters" spellcheck="false">
+<p class="hint tip" id="vinh"></p>
+</div>
+<div class="words">
 <h2>Search words</h2>
-<p class="hint">Filled in for you. Year and trim go into English and Arabic only, since Japanese and German sellers list by model. Fix any word and every search updates.</p>
+<p class="hint">Filled in for you. Year and trim go into English and Arabic only. A chassis code replaces the model name in English, Japanese and German; Arabic keeps the model name, the way Gulf sellers list. Fix any word and every search updates.</p>
 <div class="wl"><span>English</span><input type="text" id="w-en"></div>
 <div class="wl"><span>Japanese</span><input type="text" id="w-ja" lang="ja"></div>
 <div class="wl"><span>Arabic</span><input type="text" id="w-ar" lang="ar" dir="rtl"></div>
@@ -101,6 +114,8 @@ a.go:hover{filter:brightness(1.08)}
 </form>
 <section aria-live="polite">
 <div class="bar"><h2 id="sum">Searches</h2><button type="button" id="copy">Copy all links</button></div>
+<div class="filt"><span class="hint">Show:</span><div class="chips" id="regs" role="group" aria-label="Regions to show"></div>
+<select id="side" aria-label="Drive side"><option value="">Any drive side</option><option value="lhd">Left-hand drive only (fits GCC cars)</option><option value="rhd">Right-hand drive only</option></select></div>
 <div id="msg"></div>
 <div id="out"></div>
 <p class="note">Each button opens that site's own search in a new tab. Sites marked "via Google" have no simple search link, so Google searches inside them. Nothing is bought or sent from this page.</p>
@@ -140,6 +155,11 @@ const CARS=[
  {g:'Mitsubishi',n:'Pajero (Montero), 1991–2006',mk:'m',us:1,en:'Mitsubishi Pajero',ja:'パジェロ',ar:'باجيرو',de:'Mitsubishi Pajero'},
  {g:'Other',n:'Other car (type it)',mk:'',us:1,other:1}
 ];
+// common chassis codes to tap; the VIN plate or the parts catalogue shows which one a car has
+const CC={'Land Cruiser FJ40':'FJ40 BJ40 BJ42 FJ45','Land Cruiser FJ60':'FJ60 FJ62 HJ60 HJ61','Land Cruiser 70':'HZJ75 HZJ79 VDJ79 FZJ79 GRJ79',
+ 'Land Cruiser 80':'FJ80 FZJ80 HZJ80 HDJ80','Land Cruiser 100':'FZJ100 FZJ105 UZJ100 HDJ100','Land Cruiser 200':'URJ200 UZJ200 GRJ200 VDJ200',
+ 'Land Cruiser Prado':'KZJ95 VZJ95 RZJ120 GRJ120 KDJ120','Toyota FJ Cruiser':'GSJ15','Toyota Hilux':'LN65 LN106 LN107 RN106',
+ 'Toyota Supra':'MA70 JZA70 JZA80','Nissan Skyline GT-R':'BNR32 BCNR33 BNR34','Datsun 240Z':'S30 HS30','Mitsubishi Pajero':'V43 V46 V65 V75'};
 // t flags: i = interior that can differ on right-hand drive, h = headlight, o = oily part,
 // c = needs a UAE conformity certificate to import, n = wear part, buy new
 const PARTS=[
@@ -188,15 +208,14 @@ const PARTS=[
  ['Wheels','ホイール','جنوط','Felgen',''],
  ['Engine','エンジン','مكينة','Motor','o'],
  ['Gearbox','ミッション','قير','Getriebe','o'],
- ['ECU','エンジンコンピューター','كمبيوتر مكينة','Steuergerät',''],
- ['Other part (type it)','','','','',1]
-].map(([en,ja,ar,de,t,other])=>({en,ja,ar,de,t,other}));
+ ['ECU','エンジンコンピューター','كمبيوتر مكينة','Steuergerät','']
+].map(([en,ja,ar,de,t])=>({en,ja,ar,de,t}));
 const G=q=>'https://www.google.com/search?q='+E(q);
 const S=(d,q)=>G('site:'+d+' '+q);
 // l: which search words a source uses; pn = part number first, else English; car = car name only (for sites in other languages)
 const EB=(dom,q)=>'https://www.'+dom+'/sch/i.html?_nkw='+E(q);
 const GROUPS=[
- {h:'Catalogue and UAE stock',s:'Parts still in the dealer catalogue. Best with a part number.',d:'',src:[
+ {h:'Catalogue and UAE stock',k:'Catalogue',s:'Parts still in the dealer catalogue. Best with a part number.',d:'',src:[
   {n:'Partsouq',l:'pn',via:1,u:q=>S('partsouq.com',q)},
   {n:'Amayama',l:'pn',via:1,u:q=>S('amayama.com',q)},
   {n:'Megazip',l:'pn',via:1,u:q=>S('megazip.net',q)},
@@ -210,7 +229,7 @@ const GROUPS=[
   {n:'Mzad Qatar',l:'ar',via:1,u:q=>S('mzadqatar.com',q)},
   {n:'Expatriates (Saudi classifieds)',l:'en',via:1,u:q=>S('expatriates.com',q)},
   {n:'Scrapyards on the Arabic web',l:'ar',u:q=>G(q+' تشليح')}]},
- {h:'USA and Canada',s:'Left-hand drive. Strongest for Land Cruiser 40, 60 and 80.',d:'lhd',us:1,src:[
+ {h:'USA and Canada',k:'USA, Canada',s:'Left-hand drive. Strongest for Land Cruiser 40, 60 and 80.',d:'lhd',us:1,src:[
   {n:'eBay USA',l:'en',u:q=>EB('ebay.com',q)},
   {n:'eBay Canada',l:'en',u:q=>EB('ebay.ca',q)},
   {n:'CruiserParts',l:'en',via:1,only:'lc',u:q=>S('cruiserparts.net',q)},
@@ -245,7 +264,7 @@ const GROUPS=[
   {n:'Up Garage (used parts chain)',l:'ja',jp:1,via:1,u:q=>S('upgarage.com',q)},
   {n:'Nengun (genuine parts)',l:'pn',via:1,u:q=>S('nengun.com',q)},
   {n:'Japanese web, used',l:'ja',jp:1,u:q=>G(q+' 中古')}]},
- {h:'UK, Australia, New Zealand, South Africa',s:'Right-hand drive. In Australia the Patrol Y60 is "GQ" and the Y61 is "GU".',d:'rhd',src:[
+ {h:'UK, Australia, New Zealand, South Africa',k:'UK, AU, NZ, SA',s:'Right-hand drive. In Australia the Patrol Y60 is "GQ" and the Y61 is "GU".',d:'rhd',src:[
   {n:'eBay UK',l:'en',u:q=>EB('ebay.co.uk',q)},
   {n:'eBay Australia',l:'en',u:q=>EB('ebay.com.au',q)},
   {n:'Gumtree Australia',l:'en',via:1,u:q=>S('gumtree.com.au',q)},
@@ -257,7 +276,7 @@ const GROUPS=[
   {n:'Gumtree South Africa',l:'en',via:1,u:q=>S('gumtree.co.za',q)}]},
  {h:'Latin America',s:'Left-hand drive. Many old Land Cruisers and Patrols. Searches the car only, in Spanish listings.',d:'lhd',hard:1,src:[
   {n:'MercadoLibre',l:'car',via:1,u:q=>S('mercadolibre.com',q)}]},
- {h:'China: aftermarket and copies',s:'New aftermarket parts and reproductions, often in bulk. Watch for fake brand names; sell these as aftermarket, never as genuine.',d:'',imp:1,src:[
+ {h:'China: aftermarket and copies',k:'China',s:'New aftermarket parts and reproductions, often in bulk. Watch for fake brand names; sell these as aftermarket, never as genuine.',d:'',imp:1,src:[
   {n:'Alibaba (factories, bulk orders)',l:'pn',u:q=>'https://www.alibaba.com/trade/search?SearchText='+E(q)},
   {n:'AliExpress (single items)',l:'pn',u:q=>'https://www.aliexpress.com/wholesale?SearchText='+E(q)},
   {n:'Made-in-China (factories)',l:'pn',via:1,u:q=>S('made-in-china.com',q)}]},
@@ -268,36 +287,52 @@ const GROUPS=[
   {n:'Google',l:'en',u:q=>G(q)}]}
 ];
 const car=()=>CARS[$('car').selectedIndex];
-const part=()=>PARTS[$('part').selectedIndex];
+// shortcut: knows Toyota/Nissan 5+5 and Mitsubishi M?123456 numbers; other formats are searched as words
+const isPN=v=>/^(\d{5}-?[A-Z0-9]{5}(-[A-Z0-9]+)?|M[A-Z]\d{6})$/i.test(v);
+const qv=()=>$('q').value.trim();
+const pn=()=>isPN(qv())?qv():'';
+// a known part (exact name in any language, or 3+ letters of one) gets translated; anything else is searched as typed
+function part(){
+ const v=qv(),lv=v.toLowerCase();
+ if(!v||isPN(v))return{t:''};
+ return PARTS.find(p=>LANGS.some(l=>p[l].toLowerCase()===lv))
+  ||(lv.length>2&&PARTS.find(p=>LANGS.some(l=>p[l].toLowerCase().includes(lv))))
+  ||{en:v,ja:v,ar:v,de:v,t:'',free:1};
+}
 const carName=()=>car().other?$('carOther').value.trim():car().en;
 function query(s){
- const pn=$('pn').value.trim();
+ const n=pn();
  if(s.fixed)return s.qt;
- if(pn&&s.l!=='ar')return pn;
+ if(n&&s.l!=='ar')return n;
  if(s.l==='car')return carName();
  return $('w-'+(s.l==='pn'?'en':s.l)).value.trim();
 }
 const clean=s=>s.replace(/["`$]/g,'').trim();
 function cmd(){
- const pn=clean($('pn').value);
- if(pn)return `python ebay_search.py --pn "${pn}"`;
+ const n=clean(pn());
+ if(n)return `python ebay_search.py --pn "${n}"`;
  const en=clean($('w-en').value),de=clean($('w-de').value),cn=clean(carName());
  if(!en)return'';
  return `python ebay_search.py --en "${en}"`+(de?` --de "${de}"`:'')+(cn?` --car "${cn}"`:'');
 }
 function warns(g,s,c,p){
  const w=[];
- if(g.d==='rhd'&&p.t==='i')w.push('Right-hand drive: may not fit a GCC car');
- if(g.d==='rhd'&&p.t==='h')w.push('Right-hand-drive lights dip the wrong way');
- if(s.jp&&p.t==='o')w.push('Buying services may refuse parts with oil or fuel');
+ if(g.d==='rhd'&&p.t.includes('i'))w.push('Right-hand drive: may not fit a GCC car');
+ if(g.d==='rhd'&&p.t.includes('h'))w.push('Right-hand-drive lights dip the wrong way');
+ if(s.jp&&p.t.includes('o'))w.push('Buying services may refuse parts with oil or fuel');
  if(g.us&&!c.us)w.push('Not sold new in the US, expect few results');
  if(g.hard)w.push('Hard to buy and ship from');
  if(p.t.includes('c')&&(g.d||g.imp))w.push('Needs a UAE conformity certificate to import');
  return w;
 }
 function render(){
- const c=car(),p=part();let n=0;
- const html=GROUPS.map(g=>{
+ const c=car(),p=part(),side=$('side').value;let n=0;
+ $('regs').innerHTML=GROUPS.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${!off.has(i)}">${esc(g.k||g.h)}</button>`).join('');
+ if(!qv()){
+  $('out').innerHTML='<p class="empty">Type the part you need in the search box, like "clutch kit", "طبلون" or a part number.</p>';
+  $('sum').textContent='Searches';$('cmd').textContent='Search for a part first.';return;
+ }
+ const html=GROUPS.filter((g,i)=>!off.has(i)&&!(side&&g.d&&g.d!==side)).map(g=>{
   const rows=g.src.filter(s=>!(s.mk&&c.mk&&s.mk!==c.mk)&&!(s.only&&!c[s.only])).map(s=>{
    const q=query(s);if(!q)return'';
    const url=s.fixed||s.u(q);n++;
@@ -306,43 +341,53 @@ function render(){
   }).join('');
   return rows?`<div class="grp"><h3>${esc(g.h)} <small>${esc(g.s)}</small></h3><div class="rows">${rows}</div></div>`:'';
  }).join('');
- $('out').innerHTML=html||'<p class="empty">Pick a car and a part, or type a part number, to build the searches.</p>';
+ $('out').innerHTML=html||'<p class="empty">No sites match these filters. Turn a region back on above.</p>';
  $('sum').textContent=n?`${n} searches ready`:'Searches';
- $('cmd').textContent=cmd()||'Pick a car and a part first.';
+ $('cmd').textContent=cmd()||'Search for a part first.';
 }
 function fill(){
  const c=car(),p=part(),qu=QUAL[$('qual').selectedIndex];
- $('carBox').hidden=!c.other;$('partBox').hidden=!p.other;
- const co=$('carOther').value.trim(),po=$('partOther').value.trim();
+ $('carBox').hidden=!c.other;
+ const co=$('carOther').value.trim();
  const yv=[$('yr').value.trim(),$('ver').value.trim()].filter(Boolean).join(' ');
+ const cc=$('cc').value.trim().toUpperCase();
+ $('ccs').innerHTML=(CC[c.en]||'').split(' ').filter(Boolean).map(k=>`<button type="button" aria-pressed="${k===cc}">${k}</button>`).join('');
  for(const l of LANGS){
-  const words=[c.other?co:c[l],l==='en'||l==='ar'?yv:'',p.other?po:p[l],qu.w[l]].filter(Boolean).join(' ');
+  // Japanese, European and eBay sellers list by chassis code; Gulf sellers by model name
+  const name=c.other?[co,cc].filter(Boolean).join(' '):cc&&l!=='ar'?cc:c[l];
+  const words=[name,l==='en'||l==='ar'?yv:'',p[l],qu.w[l]].filter(Boolean).join(' ');
   $('w-'+l).value=words;
  }
  $('qhint').textContent=qu.hint||'';
- $('phint').textContent=p.t.includes('n')?'Wear part: buy it new, not used. The catalogue and UAE stockists usually have it, and a part number makes every search exact.'
+ $('phint').textContent=pn()?'Part number: every site searches this exact number. Gulf sites search the car only, so add the part name to the Arabic words below.'
+  :p.free?'Not in the part list, so every site searches your words as typed. Fix the Japanese and German words below for better results.'
+  :p.t.includes('n')?'Wear part: buy it new, not used. The catalogue and UAE stockists usually have it, and a part number makes every search exact.'
   :p.t.includes('c')?'Importing this part needs a UAE conformity certificate. Buying it from UAE stock avoids that.':'';
  render();
 }
+const CATS=[['Amayama','https://www.amayama.com/en'],['Megazip','https://www.megazip.net/'],['7zap','https://7zap.com/en/']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ').replace(/, (?=[^,]*$)/,' or ');
 function vinLink(){
  const v=$('vin').value.trim().toUpperCase().replace(/\s/g,'');
  const h=$('vinh');
  if(/^[A-HJ-NPR-Z0-9]{17}$/.test(v)){
-  h.innerHTML=`<a href="https://partsouq.com/en/catalogs/vin/${E(v)}/" target="_blank" rel="noopener">Open this exact car on Partsouq</a>, find the part's diagram, and copy its number into Part number below. Amayama and Megazip do the same.`;
+  h.innerHTML=`<a href="https://partsouq.com/en/catalogs/vin/${E(v)}/" target="_blank" rel="noopener">Open this exact car on Partsouq</a>, find the part's diagram, and paste its number into the search box at the top. The page also shows the chassis code. To compare, paste the VIN into ${CATS}.`;
  }else if(v){
-  h.innerHTML=`A VIN has 17 letters and numbers. Older cars may have a shorter frame number: search it in the <a href="https://partsouq.com/en/catalog/" target="_blank" rel="noopener">Partsouq catalogue</a>.`;
+  h.innerHTML=`A VIN has 17 letters and numbers. Older and Japanese cars may have a shorter frame number, like FJ60-123456: paste it into the <a href="https://partsouq.com/en/catalog/" target="_blank" rel="noopener">Partsouq catalogue</a>, ${CATS}.`;
  }else h.textContent='';
 }
 // CARS is ordered by make, so option order inside the optgroups matches CARS indexes
 $('car').innerHTML=[...new Set(CARS.map(c=>c.g))].map(g=>`<optgroup label="${esc(g)}">`+CARS.filter(c=>c.g===g).map(c=>`<option>${esc(c.n)}</option>`).join('')+'</optgroup>').join('');
-$('part').innerHTML=PARTS.map(p=>`<option>${esc(p.en)}</option>`).join('');
+$('plist').innerHTML=PARTS.map(p=>`<option value="${esc(p.en)}">${esc(p.ar)}</option>`).join('');
+const off=new Set(); // regions switched off in the results filter
 $('car').selectedIndex=CARS.findIndex(c=>c.en==='Nissan Patrol Y61');
-$('part').selectedIndex=PARTS.findIndex(p=>p.en==='Dashboard');
 $('qual').innerHTML=QUAL.map(q=>`<option>${esc(q.n)}</option>`).join('');
-for(const id of['car','part','qual'])$(id).addEventListener('change',fill);
-for(const id of['carOther','partOther','yr','ver'])$(id).addEventListener('input',fill);
+for(const id of['qual','side'])$(id).addEventListener('change',fill);
+$('regs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;off.has(i)?off.delete(i):off.add(i);render();$('regs').querySelector(`[data-i="${i}"]`).focus()}});
+$('car').addEventListener('change',()=>{$('cc').value='';fill()});
+$('ccs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('cc').value=b.textContent;fill()}});
+for(const id of['q','carOther','yr','ver','cc'])$(id).addEventListener('input',fill);
 $('vin').addEventListener('input',vinLink);
-for(const id of['pn',...LANGS.map(l=>'w-'+l)])$(id).addEventListener('input',render);
+for(const id of LANGS.map(l=>'w-'+l))$(id).addEventListener('input',render);
 $('f').addEventListener('submit',e=>e.preventDefault());
 const say=t=>{$('msg').textContent=t};
 const copy=(text,ok)=>{
@@ -358,6 +403,7 @@ $('copyCmd').addEventListener('click',()=>{const c=cmd();c?copy(c,'Copied the eB
 fill();
 // self-check: links are encoded and Arabic sources keep words when a part number is set
 console.assert(GROUPS[2].src[0].u('a b&c').endsWith('a%20b%26c'),'ebay link encoding');
+console.assert(isPN('31250-0W031')&&isPN('MR123456')&&!isPN('FZJ100'),'part number check');
 console.assert(S('x.com','y z').endsWith('site%3Ax.com%20y%20z'),'site search link');
 }
 </script>
