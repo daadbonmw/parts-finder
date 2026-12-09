@@ -2,7 +2,7 @@
 
 A search launcher for Toyota, Nissan and Mitsubishi 4x4 and classic car parts.
 
-Pick the car, year, trim, chassis code (like FZJ100) and part, or paste a part number, and it builds ready searches for about 60 sites worldwide: eBay in many countries, Yahoo Auctions Japan, Mercari, Rakuten, Haraj, OpenSooq, Dubizzle, Kleinanzeigen, Marktplaats, Partsouq, Alibaba and more. Search words are translated into English, Japanese, Arabic and German, and each source is tagged left- or right-hand drive, with warnings where a part may not fit a GCC car or needs a UAE conformity certificate to import.
+Pick the car, year, trim, chassis code (like FZJ100) and part, or paste a part number, and it opens the search of about 40 shops and marketplaces that sell car parts: Amazon, Dubizzle and OpenSooq car parts sections, Haraj, eBay in many countries, Yahoo Auctions Japan, Mercari, Rakuten, Kleinanzeigen, AliExpress, Alibaba and more. Sites that mostly show whole cars, and catalogues that need a part number, appear only once a part number is typed. Search words are translated into English, Japanese, Arabic and German, and each source is tagged left- or right-hand drive, with warnings where a part may not fit a GCC car or needs a UAE conformity certificate to import.
 
 **Use it:** https://daadbonmw.github.io/parts-finder/
 
