@@ -154,27 +154,27 @@ const LANGS=['en','ja','ar','de'];
 // in Gulf usage وكالة = genuine dealer part, تجاري = aftermarket; 社外品 = aftermarket in Japanese
 const QUAL=[
  {n:'New or used',w:{}},
- {n:'Genuine, new only',w:{en:'genuine new',ja:'純正 新品 未使用',ar:'وكالة جديد',de:'neu original'}},
- {n:'Aftermarket brand, cheaper',w:{en:'aftermarket',ja:'社外品',ar:'تجاري',de:'Nachbau'},
+ {n:'Genuine, new only',w:{en:'genuine new',ja:'純正 新品 未使用',ar:'وكالة جديد',de:'original'}},
+ {n:'Aftermarket brand, cheaper',w:{en:'aftermarket',ja:'社外品',ar:'تجاري',de:'passend'},
   hint:'Brands like Aisin, Exedy, Denso, KYB and Koyo make parts for Toyota and Nissan and sell them in their own box for less. A part with a Toyota or Nissan logo that is not genuine is fake.'}
 ];
 // g: make group in the list; mk: t=Toyota n=Nissan m=Mitsubishi; lc/pat: Land Cruiser or Patrol (for specialist shops); us: 0 = not sold new in the US under this name
 const CARS=[
  {g:'',n:'Any car',mk:'',us:1,en:'car',ja:'車',ar:'سيارة',de:'Auto'},
- {g:'Toyota',n:'Land Cruiser 40 (1960–1984)',mk:'t',lc:1,us:1,en:'Land Cruiser FJ40',ja:'ランクル 40',ar:'لاندكروزر 40',de:'Land Cruiser FJ40'},
- {g:'Toyota',n:'Land Cruiser 60 (1980–1990)',mk:'t',lc:1,us:1,en:'Land Cruiser FJ60',ja:'ランクル 60',ar:'لاندكروزر 60',de:'Land Cruiser HJ61'},
- {g:'Toyota',n:'Land Cruiser 70, 79 (1984 on)',mk:'t',lc:1,us:0,en:'Land Cruiser 70',ja:'ランクル 70',ar:'لاندكروزر 70',de:'Land Cruiser 70'},
- {g:'Toyota',n:'Land Cruiser 80 (1990–1997)',mk:'t',lc:1,us:1,en:'Land Cruiser 80',ja:'ランクル 80',ar:'لاندكروزر 80',de:'Land Cruiser 80'},
- {g:'Toyota',n:'Land Cruiser 100 (1998–2007)',mk:'t',lc:1,us:1,en:'Land Cruiser 100',ja:'ランクル 100',ar:'لاندكروزر 100',de:'Land Cruiser 100'},
- {g:'Toyota',n:'Land Cruiser 200 (2008–2021)',mk:'t',lc:1,us:1,en:'Land Cruiser 200',ja:'ランクル 200',ar:'لاندكروزر 200',de:'Land Cruiser 200'},
+ {g:'Toyota',n:'Land Cruiser 40 (1960–1984)',mk:'t',lc:1,us:1,en:'Land Cruiser FJ40',ja:'ランクル40',ar:'ربع قديم',de:'Land Cruiser J4'},
+ {g:'Toyota',n:'Land Cruiser 60 (1980–1990)',mk:'t',lc:1,us:1,en:'Land Cruiser FJ60',ja:'ランクル60',ar:'لاندكروزر 60',de:'Land Cruiser HJ61'},
+ {g:'Toyota',n:'Land Cruiser 70, 79 (1984 on)',mk:'t',lc:1,us:0,en:'Land Cruiser 70',ja:'ランクル70',ar:'شاص',de:'Land Cruiser J7'},
+ {g:'Toyota',n:'Land Cruiser 80 (1990–1997)',mk:'t',lc:1,us:1,en:'Land Cruiser 80',ja:'ランクル80',ar:'لاندكروزر 80',de:'Land Cruiser 80'},
+ {g:'Toyota',n:'Land Cruiser 100 (1998–2007)',mk:'t',lc:1,us:1,en:'Land Cruiser 100',ja:'ランクル100',ar:'لاندكروزر 100',de:'Land Cruiser 100'},
+ {g:'Toyota',n:'Land Cruiser 200 (2008–2021)',mk:'t',lc:1,us:1,en:'Land Cruiser 200',ja:'ランクル200',ar:'لاندكروزر 200',de:'Land Cruiser 200'},
  {g:'Toyota',n:'Prado 90 and 120 (1996–2009)',mk:'t',lc:1,us:0,en:'Land Cruiser Prado',ja:'ランクルプラド',ar:'برادو',de:'Land Cruiser Prado'},
- {g:'Toyota',n:'FJ Cruiser (2006–2023)',mk:'t',us:1,en:'Toyota FJ Cruiser',ja:'FJクルーザー',ar:'اف جي كروزر',de:'Toyota FJ Cruiser'},
+ {g:'Toyota',n:'FJ Cruiser (2006–2023)',mk:'t',us:1,en:'Toyota FJ Cruiser',ja:'FJクルーザー',ar:'اف جي',de:'Toyota FJ Cruiser'},
  {g:'Toyota',n:'Hilux (older)',mk:'t',us:1,en:'Toyota Hilux',ja:'ハイラックス',ar:'هايلكس',de:'Toyota Hilux'},
  {g:'Toyota',n:'Supra A70 and A80 (1986–2002)',mk:'t',us:1,en:'Toyota Supra',ja:'スープラ',ar:'سوبرا',de:'Toyota Supra'},
- {g:'Lexus',n:'LX470 (1998–2007)',mk:'t',lc:1,us:1,en:'Lexus LX470',ja:'ランクル 100',ar:'لكزس LX470',de:'Lexus LX470'},
+ {g:'Lexus',n:'LX470 (1998–2007)',mk:'t',lc:1,us:1,en:'Lexus LX470',ja:'ランクル100',ar:'لكزس LX470',de:'Lexus LX470'},
  {g:'Lexus',n:'LX570 (2008–2021)',mk:'t',lc:1,us:1,en:'Lexus LX570',ja:'レクサス LX570',ar:'لكزس LX570',de:'Lexus LX570'},
- {g:'Nissan',n:'Patrol Y60 (1987–1997)',mk:'n',pat:1,us:0,en:'Nissan Patrol Y60',ja:'サファリ Y60',ar:'باترول Y60',de:'Nissan Patrol Y60'},
- {g:'Nissan',n:'Patrol Y61, Safari (1997 on)',mk:'n',pat:1,us:0,en:'Nissan Patrol Y61',ja:'サファリ Y61',ar:'باترول Y61',de:'Nissan Patrol Y61'},
+ {g:'Nissan',n:'Patrol Y60 (1987–1997)',mk:'n',pat:1,us:0,en:'Nissan Patrol Y60',ja:'サファリ Y60',ar:'باترول 88 97',de:'Nissan Patrol Y60'},
+ {g:'Nissan',n:'Patrol Y61, Safari (1997 on)',mk:'n',pat:1,us:0,en:'Nissan Patrol Y61',ja:'サファリ Y61',ar:'باترول سفاري',de:'Nissan Patrol Y61'},
  {g:'Nissan',n:'Patrol Y62 (2010 on)',mk:'n',pat:1,us:0,en:'Nissan Patrol Y62',ja:'パトロール Y62',ar:'باترول Y62',de:'Nissan Patrol Y62'},
  {g:'Nissan',n:'Skyline GT-R R32–R34 (1989–2002)',mk:'n',us:0,en:'Nissan Skyline GT-R',ja:'スカイライン GT-R',ar:'سكاي لاين GT-R',de:'Nissan Skyline GT-R'},
  {g:'Nissan',n:'Datsun 240Z to 280Z (1969–1978)',mk:'n',us:1,en:'Datsun 240Z',ja:'フェアレディZ S30',ar:'داتسون 240Z',de:'Datsun 240Z'},
@@ -189,40 +189,40 @@ const CC={'Land Cruiser FJ40':'FJ40 BJ40 BJ42 FJ45','Land Cruiser FJ60':'FJ60 FJ
 // t flags: i = interior that can differ on right-hand drive, h = headlight, o = oily part,
 // c = needs a UAE conformity certificate to import, n = wear part, buy new
 const PARTS=[
- ['Clutch kit','クラッチ キット','طقم كلتش','Kupplungssatz','n'],
- ['Brake pads','ブレーキパッド','فحمات فرامل','Bremsbeläge','cn'],
- ['Brake discs','ブレーキローター','ديسك فرامل','Bremsscheiben','n'],
+ ['Clutch kit','クラッチ','كلتش','Kupplung','n'],
+ ['Brake pads','ブレーキパッド','فحمات','Bremsbeläge','cn'],
+ ['Brake discs','ブレーキローター','هوبات','Bremsscheiben','n'],
  ['Shock absorbers','ショックアブソーバー','مساعدات','Stoßdämpfer','n'],
  ['Wheel bearing','ハブベアリング','رمان بلي','Radlager','n'],
- ['Timing belt kit','タイミングベルト','سير تايمن','Zahnriemen','n'],
- ['Gaskets','ガスケット','قسكيت','Dichtung','n'],
+ ['Timing belt kit','タイミングベルト','سير تيمن','Zahnriemen','n'],
+ ['Gaskets','ガスケット','وجيه','Dichtung','n'],
  ['Air filter','エアクリーナー','فلتر هواء','Luftfilter','cn'],
  ['Oil filter','オイルフィルター','فلتر زيت','Ölfilter','n'],
  ['Spark plugs','スパークプラグ','بواجي','Zündkerzen','n'],
  ['Radiator','ラジエーター','رديتر','Kühler',''],
- ['Water pump','ウォーターポンプ','طرمبة ماء','Wasserpumpe','n'],
+ ['Water pump','ウォーターポンプ','طرمبة موية','Wasserpumpe','n'],
  ['Alternator','オルタネーター','دينمو','Lichtmaschine',''],
  ['Starter motor','セルモーター','سلف','Anlasser',''],
  ['Fuel pump','燃料ポンプ','طرمبة بنزين','Kraftstoffpumpe','o'],
  ['Injectors','インジェクター','بخاخات','Einspritzdüsen','o'],
  ['Turbo','タービン','تيربو','Turbolader','o'],
- ['Exhaust','マフラー','اكزوز','Auspuff',''],
+ ['Exhaust','マフラー','شكمان','Auspuff',''],
  ['Differential','デフ','دفرنس','Differential','o'],
  ['Transfer case','トランスファー','تحويلة','Verteilergetriebe','o'],
- ['Drive shaft','ドライブシャフト','عمود دفع','Antriebswelle',''],
+ ['Drive shaft','ドライブシャフト','عمود كردان','Antriebswelle',''],
  ['Windscreen','フロントガラス','زجاج أمامي','Windschutzscheibe','c'],
  ['Door lock','ドアロック','قفل باب','Türschloss','c'],
- ['Door rubber seal','ウェザーストリップ','ربل باب','Türdichtung',''],
+ ['Door rubber seal','ウェザーストリップ','ربلات','Türdichtung',''],
  ['Dashboard','ダッシュボード','طبلون','Armaturenbrett','i'],
- ['Gauge cluster','メーター','عداد','Tacho','i'],
- ['Steering wheel','ステアリング','سكان','Lenkrad',''],
+ ['Gauge cluster','メーター','عداد طبلون','Tacho','i'],
+ ['Steering wheel','ステアリング','دركسون','Lenkrad',''],
  ['Seats','シート','كراسي','Sitze',''],
- ['Door panel','ドア 内張り','تنجيد باب','Türverkleidung','i'],
+ ['Door panel','ドア内張り','تنجيد باب','Türverkleidung','i'],
  ['Door handle','ドアハンドル','مسكة باب','Türgriff',''],
  ['Glove box','グローブボックス','درج طبلون','Handschuhfach','i'],
  ['Headliner','天井 内張り','سقف داخلي','Dachhimmel',''],
- ['Sun visor','サンバイザー','شمسية','Sonnenblende',''],
- ['Carpet','フロアカーペット','موكيت','Teppich','i'],
+ ['Sun visor','サンバイザー','شماسات','Sonnenblende',''],
+ ['Carpet','フロアカーペット','فرش ارضية','Teppich','i'],
  ['Clock','時計','ساعة','Uhr',''],
  ['Radio','ラジオ','مسجل','Radio',''],
  ['Switch','スイッチ','سويتش','Schalter','i'],
@@ -231,7 +231,7 @@ const PARTS=[
  ['Grille','グリル','شبك','Kühlergrill',''],
  ['Bumper','バンパー','صدام','Stoßstange',''],
  ['Mirror','ミラー','مراية','Spiegel','c'],
- ['Emblem','エンブレム','شعار','Emblem',''],
+ ['Emblem','エンブレム','علامة','Emblem',''],
  ['Fender','フェンダー','رفرف','Kotflügel',''],
  ['Hood','ボンネット','كبوت','Motorhaube',''],
  ['Wheels','ホイール','جنوط','Felgen',''],
@@ -242,9 +242,10 @@ const PARTS=[
 // compare words the way people type them: no case, spaces or plural s, one spelling of the Arabic alef and ta marbuta
 const nz=s=>s.toLowerCase().replace(/[\s\-ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/s$/,'');
 // other names buyers use for a part
-const ALT={'Clutch kit':['clutch','كلتش','クラッチ','Kupplung'],'Hood':['bonnet'],'Windscreen':['windshield'],'Tail light':['tail lamp','اصطب'],
- 'Headlight':['headlamp'],'Gauge cluster':['speedometer'],'Radiator':['ラジエター'],'Gearbox':['transmission'],'Brake discs':['brake rotors'],
- 'Wheels':['rims'],'Shock absorbers':['shocks'],'Emblem':['badge']};
+const ALT={'Clutch kit':['clutch','طقم كلتش','クラッチキット','Kupplungssatz'],'Hood':['bonnet'],'Windscreen':['windshield'],'Tail light':['tail lamp','اصطب'],
+ 'Headlight':['headlamp'],'Gauge cluster':['speedometer','عداد'],'Radiator':['ラジエター'],'Gearbox':['transmission'],'Brake discs':['brake rotors','ديسك فرامل'],
+ 'Wheels':['rims'],'Shock absorbers':['shocks'],'Emblem':['badge','شعار'],'Brake pads':['فحمات فرامل'],'Timing belt kit':['سير تايمن'],'Gaskets':['قسكيت'],
+ 'Water pump':['طرمبة ماء'],'Exhaust':['اكزوز'],'Drive shaft':['عمود دفع'],'Door rubber seal':['ربل باب'],'Steering wheel':['سكان'],'Sun visor':['شمسية'],'Carpet':['موكيت']};
 for(const p of PARTS)p.k=[...LANGS.map(l=>p[l]),...(ALT[p.en]||[])].map(nz);
 const G=q=>'https://www.google.com/search?q='+E(q);
 const S=(d,q)=>G('site:'+d+' '+q);
@@ -393,7 +394,7 @@ function fill(){
  for(const l of LANGS){
   // Japanese, European and eBay sellers list by chassis code; Gulf sellers by model name
   // with a chassis code: the model name without its generation number, then the code (Land Cruiser FZJ100, ランクル HDJ100)
-  const name=c.other?[co,cc].filter(Boolean).join(' '):cc&&l!=='ar'?(c[l].includes(cc)?c[l]:c[l].replace(/\s+(\d{2,3}|[A-Z]{1,2}\d{2})$/,'')+' '+cc):c[l];
+  const name=c.other?[co,cc].filter(Boolean).join(' '):cc&&l!=='ar'?(c[l].includes(cc)?c[l]:c[l].replace(/\s+(\d{2,3}|[A-Z]{1,2}\d{1,2})$/,'')+' '+cc):c[l];
   // year and trim only in Arabic, and only with a real car: Gulf sellers write "لاندكروزر 2007 GXR", others rarely do
   const words=[name,l==='ar'&&(c.other?co:c.mk)?yv:'',p[l],qu.w[l]].filter(Boolean).join(' ');
   if(!typed.has(l))$('w-'+l).value=words;
