@@ -18,7 +18,7 @@ Pick the car, year, trim, chassis code (like FZJ100) and part, or paste a part n
    ```
 3. Copy the command Parts Finder shows under "Automatic eBay results" and run it in the folder with the script, for example:
    ```
-   python ebay_search.py --en "Land Cruiser 100 Clutch kit" --de "Land Cruiser 100 Kupplungssatz" --car "Land Cruiser 100"
+   python ebay_search.py --en "Land Cruiser 100 Clutch kit" --de "Land Cruiser 100 Kupplungssatz"
    ```
 
 `python ebay_search.py --selftest` checks the script without contacting eBay. Never put your keys in this repository.
