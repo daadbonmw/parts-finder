@@ -14,7 +14,7 @@
    COLOUR desert sand ground, near-black ink, classic FJ sky blue accent, terracotta warnings
    TYPE Barlow Condensed for titles + Barlow for text
    LAYOUT laptop: slip left, board right; phone: slip then board */
-:root{color-scheme:light dark;--bg:light-dark(#ece0c8,#191611);--panel:light-dark(#fbf7ef,#231f18);--ink:light-dark(#1c1a16,#efe8da);--mute:light-dark(#5e574b,#b3a993);--line:light-dark(#d3c3a3,#3b3428);--acc:light-dark(#1d6fb8,#78b6ee);--on:light-dark(#fff,#0d1a26);--warn:light-dark(#9c421b,#f0976b);--warnbg:light-dark(#f5dfcf,#3a2419);--ok:light-dark(#1d6b35,#86d6a0);--okbg:light-dark(#dcefdf,#1d3424);--ads:light-dark(#7a4a00,#f2c46b);--adsbg:light-dark(#f6e7c8,#3a2d12)}
+:root{color-scheme:light dark;--bg:light-dark(#ece0c8,#191611);--panel:light-dark(#fbf7ef,#231f18);--ink:light-dark(#1c1a16,#efe8da);--mute:light-dark(#5e574b,#b3a993);--line:light-dark(#d3c3a3,#3b3428);--acc:light-dark(#17609f,#78b6ee);--on:light-dark(#fff,#0d1a26);--warn:light-dark(#9c421b,#f0976b);--warnbg:light-dark(#f5dfcf,#3a2419);--ok:light-dark(#1d6b35,#86d6a0);--okbg:light-dark(#dcefdf,#1d3424);--ads:light-dark(#7a4a00,#f2c46b);--adsbg:light-dark(#f6e7c8,#3a2d12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -28,23 +28,24 @@ pre{margin:10px 0;padding:10px;background:var(--bg);border:1px solid var(--line)
 label,.lab{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
 .slip>label:first-child{margin-top:0}
 select,input[type=text],input[type=search]{width:100%;font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
-select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::placeholder{color:var(--mute);opacity:1}
+select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 details.more{margin-top:14px;padding-top:6px;border-top:1px dashed var(--line)}
-details.more summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--acc)}
+details.more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--acc)}
 details.more[open] summary{color:var(--ink)}
 h2{font:600 22px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:0 0 4px}
 .hint{font-size:14px;color:var(--mute);margin:0}
 .tip{margin-top:6px}.tip:empty{display:none}.tip a{color:var(--acc);font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips:empty{display:none}
-.chips button{min-height:36px;padding:0 10px;font-size:14px;border-color:var(--line)}
+.chips button{min-height:44px;padding:0 10px;font-size:14px;border-color:var(--line)}
 .chips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .wl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
-.wl span{font-size:14px;font-weight:600}
-.wl input{min-height:42px;padding:8px 10px}
+.wl label{margin:0}
+.wl input{min-height:44px;padding:8px 10px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
 button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button:hover{background:var(--ink);color:var(--bg)}
+@media(hover:hover){button:not([aria-pressed=true]):hover{background:var(--ink);color:var(--bg)}}
 #msg{font-size:14px;color:var(--acc);min-height:1.4em;margin-bottom:8px}
 .grp{margin-bottom:22px}
 .grp h3{font:600 21px/1.15 "Barlow Condensed",system-ui,sans-serif;margin:0;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
@@ -55,7 +56,7 @@ button:hover{background:var(--ink);color:var(--bg)}
 .q{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tags:empty{display:none}
-.tag{font:600 13px/1 Barlow,system-ui,sans-serif;padding:4px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.tag{font:600 14px/1 Barlow,system-ui,sans-serif;padding:4px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
 .lhd{color:var(--acc)}
 .rhd,.via{color:var(--mute)}
 .w{color:var(--warn);background:var(--warnbg);border-color:transparent;white-space:normal;line-height:1.25}
@@ -64,10 +65,10 @@ a.go:hover{filter:brightness(1.08)}
 #q{font-size:18px;min-height:52px;border:2px solid var(--ink)}
 .big{font-size:17px}
 .filt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin:4px 0 12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.filt .lab{margin:0}.filt .chips{margin:0}.filt select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+.filt .lab{margin:0}.filt .chips{margin:0}.filt select{width:auto;min-height:44px;padding:6px 10px;font-size:15px}
 .steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0 0 22px;padding:0;font-weight:600}
 .steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);margin-right:7px;font-size:14px}
-.kind{font:600 13px/1 Barlow,system-ui,sans-serif;padding:4px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.kind{font:600 14px/1 Barlow,system-ui,sans-serif;padding:4px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .kind.buy{color:var(--ok);background:var(--okbg)}.kind.ads{color:var(--ads);background:var(--adsbg)}.kind.find{color:var(--mute);border:1px solid var(--line)}
 .nt{font-size:15px}
 .gs{margin:2px 0 0;font-size:15px;color:var(--mute)}
@@ -76,7 +77,7 @@ a.jump{display:none}
 .empty{padding:18px 0;color:var(--mute);border-top:2px solid var(--ink)}.empty p{margin:0 0 6px}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.slip{position:static;max-height:none}a.jump{display:flex;margin-top:14px}}
-@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}.filt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}a.go{justify-self:start}.filt{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -87,14 +88,14 @@ a.jump{display:none}
 <div class="grid">
 <form class="slip" id="f" autocomplete="off" role="search">
 <label for="q" class="big">What part do you need?</label>
-<input type="search" id="q" list="plist" placeholder="clutch kit, طبلون or 31250-0W031" spellcheck="false" enterkeyhint="search">
+<input type="search" id="q" dir="auto" list="plist" placeholder="clutch kit, طبلون or 31250-0W031" spellcheck="false" enterkeyhint="search">
 <datalist id="plist"></datalist>
 <p class="hint tip" id="phint"></p>
 <label for="car" class="big">Which car?</label>
 <select id="car"></select>
 <div id="carBox" hidden><label for="carOther">Car name</label><input type="text" id="carOther" placeholder="e.g. Toyota Cressida"></div>
 <details class="more" id="carMore"><summary>Year, trim and chassis code (optional)</summary>
-<div class="two"><div><label for="yr">Year</label><input type="text" id="yr" inputmode="numeric" placeholder="2007"></div><div><label for="ver">Trim or engine</label><input type="text" id="ver" placeholder="e.g. GXR 1FZ-FE"></div></div>
+<div class="two"><div><label for="yr">Year</label><input type="text" id="yr" inputmode="numeric" placeholder="e.g. 2007"></div><div><label for="ver">Trim or engine</label><input type="text" id="ver" placeholder="e.g. GXR 1FZ-FE"></div></div>
 <label for="cc">Chassis code</label>
 <input type="text" id="cc" placeholder="e.g. FZJ100" autocapitalize="characters" spellcheck="false">
 <div class="chips" id="ccs" role="group" aria-label="Common chassis codes for this car"></div>
@@ -112,10 +113,10 @@ a.jump{display:none}
 </details>
 <details class="more"><summary>Change the search words</summary>
 <p class="hint">Filled in for you in each language. Change a word and every search updates.</p>
-<div class="wl"><span>English</span><input type="text" id="w-en"></div>
-<div class="wl"><span>Japanese</span><input type="text" id="w-ja" lang="ja"></div>
-<div class="wl"><span>Arabic</span><input type="text" id="w-ar" lang="ar" dir="rtl"></div>
-<div class="wl"><span>German</span><input type="text" id="w-de" lang="de"></div>
+<div class="wl"><label for="w-en">English</label><input type="text" id="w-en"></div>
+<div class="wl"><label for="w-ja">Japanese</label><input type="text" id="w-ja" lang="ja"></div>
+<div class="wl"><label for="w-ar">Arabic</label><input type="text" id="w-ar" lang="ar" dir="rtl"></div>
+<div class="wl"><label for="w-de">German</label><input type="text" id="w-de" lang="de"></div>
 </details>
 <details class="more"><summary>Automatic eBay results (advanced)</summary>
 <p class="hint">Run this in PowerShell, in the folder with ebay_search.py, to pull live listings from eBay in 12 countries into one page. It needs free eBay developer keys; setup steps are at the top of the script.</p>
@@ -348,7 +349,6 @@ function warns(g,s,c,p){
  if(s.jp&&p.t.includes('o'))w.push('Buyee may refuse parts with oil or fuel');
  if(g.us&&!c.us)w.push('Not sold new in the US: few results');
  if(g.hard)w.push('Hard to buy and ship from');
- if(p.t.includes('c')&&!g.local&&s.k!=='find')w.push('Needs a UAE conformity certificate to import');
  return w;
 }
 function render(){
@@ -359,9 +359,9 @@ function render(){
    .sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k)).map(s=>{
    const q=query(s);if(!q)return'';
    cnt[s.k]++;if(koff.has(s.k))return'';
-   const usePn=np&&s.upn,url=s.fixed||(usePn?s.upn:s.u)(q);n++;
+   const lg=np&&s.l!=='ar'?'':{ja:'ja',ar:'ar',de:'de'}[s.l]||'',usePn=np&&s.upn,url=s.fixed||(usePn?s.upn:s.u)(q);n++;
    const tags=(s.via&&!usePn?'<span class="tag via" title="This site blocks direct search links, so Google searches inside it">Google search</span>':'')+warns(g,s,c,p).map(t=>`<span class="tag w">${esc(t)}</span>`).join('');
-   return `<div class="row" data-n="${esc(s.n)}" data-u="${esc(url)}"><div><div class="nm"><b>${esc(s.n)}</b> <span class="kind ${s.k}">${KINDS[s.k]}</span></div>${s.t?`<div class="nt">${esc(s.t)}</div>`:''}<div class="q">Searches: <bdi>${esc(q)}</bdi></div><div class="tags">${tags}</div></div><a class="go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="See results on ${esc(s.n)}, opens in a new tab">See results</a></div>`;
+   return `<div class="row" data-n="${esc(s.n)}" data-u="${esc(url)}"><div><div class="nm"><b>${esc(s.n)}</b> <span class="kind ${s.k}">${KINDS[s.k]}</span></div>${s.t?`<div class="nt">${esc(s.t)}</div>`:''}<div class="q">Searches: <bdi${lg?` lang="${lg}"`:''}>${esc(q)}</bdi></div><div class="tags">${tags}</div></div><a class="go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="See results on ${esc(s.n)}, opens in a new tab">See results</a></div>`;
   }).join('');
   const dt=g.d?` <span class="tag ${g.d}">${g.d==='lhd'?'Left-hand drive':'Right-hand drive'}</span>`:'';
   return rows?`<div class="grp"><h3>${esc(g.h)}${dt}</h3><p class="gs">${esc(g.s)}</p><div class="rows">${rows}</div></div>`:'';
@@ -370,7 +370,8 @@ function render(){
  $('regs').innerHTML=GROUPS.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${!off.has(i)}">${esc(g.k||g.h)}</button>`).join('');
  $('out').innerHTML=!has?`<div class="empty"><p>Type the part you need in the search box, or try one of these:</p><div class="chips">${EX.map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`
   :html||'<p class="empty">Nothing matches these filters. Turn on more kinds of site or regions above.</p>';
- $('sum').textContent=n?`${n} places to search`:'Results';
+ const t=n?`${n} places to search`:'Results';
+ if($('sum').textContent!==t)$('sum').textContent=t;
  $('cmd').textContent=cmd()||'Search for a part first.';
 }
 function fill(){
@@ -389,8 +390,7 @@ function fill(){
  $('qhint').textContent=qu.hint||'';
  $('phint').textContent=pn()?'Part number: sites search this exact number. Arabic sites search by car, so add the part name under "Change the search words".'
   :p.free?'Not in our part list, so sites search your words as typed.'
-  :p.t.includes('n')?'Wear part: buy it new, not used. A part number makes every search exact.'
-  :p.t.includes('c')?'Importing this part needs a UAE conformity certificate. Buying in the UAE avoids that.':'';
+  :[p.t.includes('n')&&'Wear part: buy it new, not used.',p.t.includes('c')&&'Importing it needs a UAE conformity certificate, so buying in the UAE is easiest.'].filter(Boolean).join(' ');
  const u=new URLSearchParams();
  for(const[k,v]of[['q',qv()],['car',c.other?co:c.en],['cc',cc],['yr',$('yr').value.trim()],['ver',$('ver').value.trim()]])if(v)u.set(k,v);
  try{history.replaceState(null,'',location.pathname+(String(u)?'?'+u:''))}catch(e){} // shortcut: fails in sandboxed previews, where sharing links is not possible anyway
@@ -423,7 +423,7 @@ $('regs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;koff.has(k)?koff.delete(k):koff.add(k);render();$('kinds').querySelector(`[data-k="${k}"]`).focus()}});
 $('out').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('q').value=b.dataset.ex;fill();$('q').focus()}});
 $('car').addEventListener('change',()=>{$('cc').value='';fill()});
-$('ccs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('cc').value=b.textContent;fill()}});
+$('ccs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('cc').value=b.textContent;fill();$('ccs').querySelector('[aria-pressed=true]').focus()}});
 for(const id of['q','carOther','yr','ver','cc'])$(id).addEventListener('input',fill);
 $('vin').addEventListener('input',vinLink);
 for(const id of LANGS.map(l=>'w-'+l))$(id).addEventListener('input',render);
