@@ -255,9 +255,8 @@ const D=q=>E(q.trim().replace(/\s+/g,'-')); // sites that want dashes between wo
 const PL=q=>E(q).replace(/%20/g,'+'); // sites that want + between words
 // k: ship = order online, delivers to the UAE; buy = order online, check shipping; proxy = order through a Japanese buying service;
 //    ads = message the seller; find = catalogues, forums and Google
-// l: search words used (en, ja, ar, de); pn = part number, else English; part = English part name only;
-//    car = car name only, for sites in other languages: shown only with a part number, since the car name alone finds whole cars
-// pnOnly: shown only with a part number (Google searches inside catalogues are only exact with one)
+// l: search words used (en, ja, ar, de); pn = part number, else English; part = English part name only
+// pnOnly: shown only with a part number: catalogues searched through Google, and sites in other languages
 // via: searched with Google, because the site has no usable search link or blocks it
 // used / copies (whole section): hidden when the buyer wants genuine new parts; top / cat: sections open at first (cat only with a part number)
 const KINDS={ship:'Delivers to UAE',buy:'Buy online',proxy:'Buy via Buyee',ads:'Message seller',find:'Find info'},ORDER=Object.keys(KINDS);
@@ -268,8 +267,7 @@ const GROUPS=[
   {n:'OpenSooq UAE',k:'ads',l:'ar',t:'UAE classifieds, car parts section, mostly in Arabic',u:q=>OSQ('ae',q)},
   {n:'Facebook Marketplace',k:'ads',l:'en',t:'Needs a Facebook login',u:q=>'https://www.facebook.com/marketplace/search/?query='+E(q)}]},
  {h:'Gulf countries',k:'Gulf',top:1,s:'Same left-hand-drive spec as UAE cars. Ask the seller about shipping to the UAE.',d:'lhd',src:[
-  {n:'Haraj (Saudi Arabia)',k:'ads',l:'ar',u:q=>'https://haraj.com.sa/search/'+E(q)},
-  {n:'OpenSooq Saudi Arabia',k:'ads',l:'ar',t:'Car parts section',u:q=>OSQ('sa',q)}]},
+  {n:'Haraj (Saudi Arabia)',k:'ads',l:'ar',t:'Car parts section',u:q=>'https://haraj.com.sa/search/'+E(q)+'?tag=%D9%82%D8%B7%D8%B9+%D8%BA%D9%8A%D8%A7%D8%B1+%D9%88%D9%85%D9%84%D8%AD%D9%82%D8%A7%D8%AA'}]},
  {h:'Genuine parts catalogues',k:'Parts catalogues',cat:1,s:'Dealer parts with exact part numbers. Best when you have the part number.',d:'',src:[
   {n:'Amayama',k:'ship',l:'pn',pnOnly:1,via:1,t:'Genuine Toyota, Nissan and Mitsubishi parts, ships worldwide',u:q=>S('amayama.com',q)},
   {n:'Megazip',k:'ship',l:'pn',pnOnly:1,via:1,t:'Genuine parts from Japan, ships worldwide',u:q=>S('megazip.net',q)},
@@ -278,7 +276,7 @@ const GROUPS=[
  {h:'USA and Canada',k:'USA, Canada',s:c=>'Check that the seller ships to the UAE.'+(c.lc&&c.us?' Strong for older Land Cruisers.':'')+(c.mk==='m'?' The Pajero is called Montero here, so search that name too.':''),d:'lhd',us:1,src:[
   {n:'eBay USA',k:'buy',l:'en',u:q=>EB('ebay.com',q)},
   {n:'eBay Canada',k:'buy',l:'en',u:q=>EB('ebay.ca',q)},
-  {n:'Amazon.com',k:'buy',l:'en',t:'Many items ship to the UAE',u:q=>'https://www.amazon.com/s?k='+E(q)},
+  {n:'Amazon.com',k:'buy',l:'en',t:'Many items ship to the UAE',u:q=>'https://www.amazon.com/s?k='+E(q)+'&i=automotive'},
   {n:'RockAuto',k:'ship',l:'pn',pnOnly:1,t:'New mechanical parts, ships worldwide',u:q=>'https://www.rockauto.com/en/partsearch/?partnum='+E(q)},
   {n:'Cruiser Corps',k:'buy',l:'part',only:'lc',t:'Land Cruiser specialist',u:q=>'https://cruisercorps.com/search?q='+E(q)}]},
  {h:'Europe',s:c=>(c.pat?'Good for Patrol Y60 and Y61. ':'')+'Ask sellers about shipping to the UAE.',d:'lhd',src:[
@@ -288,32 +286,29 @@ const GROUPS=[
   {n:'B-Parts',used:1,k:'buy',l:'en',pnOnly:1,via:1,t:'Used parts from European scrapyards',u:q=>S('b-parts.com',q)},
   {n:'Ovoko',used:1,k:'buy',l:'en',pnOnly:1,via:1,t:'Used parts from European scrapyards',u:q=>S('ovoko.com',q)},
   {n:'Kleinanzeigen (Germany)',k:'ads',l:'de',u:q=>'https://www.kleinanzeigen.de/s-'+D(q)+'/k0'},
-  {n:'eBay France',k:'buy',l:'car',u:q=>EB('ebay.fr',q)},
-  {n:'Leboncoin (France)',k:'ads',l:'car',u:q=>'https://www.leboncoin.fr/recherche?text='+E(q)},
-  {n:'eBay Italy',k:'buy',l:'car',u:q=>EB('ebay.it',q)},
-  {n:'Subito (Italy)',k:'ads',l:'car',u:q=>'https://www.subito.it/annunci-italia/vendita/usato/?q='+E(q)},
-  {n:'eBay Spain',k:'buy',l:'car',u:q=>EB('ebay.es',q)},
-  {n:'Wallapop (Spain)',k:'ads',l:'car',u:q=>'https://es.wallapop.com/search?keywords='+E(q)},
-  {n:'eBay Netherlands',k:'buy',l:'car',u:q=>EB('ebay.nl',q)},
-  {n:'Marktplaats (Netherlands)',k:'ads',l:'car',u:q=>'https://www.marktplaats.nl/q/'+PL(q)+'/'}]},
+  {n:'eBay France',k:'buy',l:'pn',pnOnly:1,u:q=>EB('ebay.fr',q)},
+  {n:'eBay Italy',k:'buy',l:'pn',pnOnly:1,u:q=>EB('ebay.it',q)},
+  {n:'Subito (Italy)',k:'ads',l:'pn',pnOnly:1,u:q=>'https://www.subito.it/annunci-italia/vendita/usato/?q='+E(q)},
+  {n:'eBay Spain',k:'buy',l:'pn',pnOnly:1,u:q=>EB('ebay.es',q)},
+  {n:'eBay Netherlands',k:'buy',l:'pn',pnOnly:1,u:q=>EB('ebay.nl',q)}]},
  {h:'Japan',s:'Engines, mechanical, rare and never-used parts. Most sellers ship only inside Japan, so order through Buyee or ZenMarket.',d:'rhd',src:[
-  {n:'Yahoo Auctions Japan',k:'proxy',l:'ja',jp:1,t:'Order through Buyee or ZenMarket',u:q=>'https://auctions.yahoo.co.jp/search/search?p='+E(q)},
-  {n:'Buyee',k:'ship',l:'ja',jp:1,t:'Buys Yahoo Auctions and Mercari items for you and ships them',u:q=>'https://buyee.jp/item/search/query/'+E(q)+'?lang=en'},
-  {n:'Mercari Japan',k:'proxy',l:'ja',jp:1,t:'Order through Buyee',u:q=>'https://jp.mercari.com/search?keyword='+E(q)},
+  {n:'Yahoo Auctions Japan',k:'proxy',l:'ja',jp:1,t:'Order through Buyee or ZenMarket',u:q=>'https://auctions.yahoo.co.jp/search/search?p='+E(q)+'&auccat=26318'},
+  {n:'Buyee',k:'ship',l:'ja',jp:1,t:'Buys Yahoo Auctions and Mercari items for you and ships them',u:q=>'https://buyee.jp/item/search/query/'+E(q)+'/category/26318?lang=en'},
+  {n:'Mercari Japan',k:'proxy',l:'ja',jp:1,t:'Order through Buyee',u:q=>'https://jp.mercari.com/search?keyword='+E(q)+'&category_id=1318'},
   {n:'BE FORWARD Auto Parts',used:1,k:'ship',l:'pn',pnOnly:1,t:'Used Japanese parts, ships worldwide',u:q=>'https://autoparts.beforward.jp/search?search='+E(q)},
-  {n:'Rakuten',k:'proxy',l:'ja',jp:1,t:'Order through Buyee',u:q=>'https://search.rakuten.co.jp/search/mall/'+E(q)+'/'},
+  {n:'Rakuten',k:'proxy',l:'ja',jp:1,t:'Order through Buyee',u:q=>'https://search.rakuten.co.jp/search/mall/'+E(q)+'/503190/'},
   {n:'Yahoo Shopping Japan',k:'proxy',l:'ja',jp:1,t:'Order through Buyee',u:q=>'https://shopping.yahoo.co.jp/search?p='+E(q)}]},
  {h:'UK, Australia, New Zealand',k:'UK, Australia, NZ',s:c=>(c.pat?'In Australia the Patrol Y60 is "GQ" and the Y61 is "GU". ':'')+'Ask sellers about shipping abroad.',d:'rhd',src:[
   {n:'eBay UK',k:'buy',l:'en',u:q=>EB('ebay.co.uk',q)},
   {n:'eBay Australia',k:'buy',l:'en',u:q=>EB('ebay.com.au',q)},
-  {n:'JCS Parts (Australia)',k:'buy',l:'part',only:'pat',t:'Patrol specialist',u:q=>'https://jcsparts.com.au/search?q='+E(q)},
-  {n:'Trade Me (New Zealand)',k:'buy',l:'en',u:q=>'https://www.trademe.co.nz/a/search?search_string='+E(q)},
-  {n:'Gumtree Australia',k:'ads',l:'en',u:q=>'https://www.gumtree.com.au/s-'+PL(q)+'/k0'}]},
+  {n:'JCS Parts (Australia)',k:'buy',l:'en',only:'pat',t:'Australian wrecker, many used Patrol parts',u:q=>'https://jcsparts.com.au/search?q='+E(q)},
+  {n:'Trade Me (New Zealand)',k:'buy',l:'en',u:q=>'https://www.trademe.co.nz/a/motors/car-parts-accessories/search?search_string='+E(q)},
+  {n:'Gumtree Australia',k:'ads',l:'en',u:q=>'https://www.gumtree.com.au/s-parts-accessories/'+PL(q)+'/k0c18323'}]},
  {h:'Latin America',s:'Many old Land Cruisers and Patrols, in Spanish listings.',d:'lhd',hard:1,src:[
-  {n:'MercadoLibre (Mexico)',k:'buy',l:'car',t:'Change the country on the site for others',u:q=>'https://listado.mercadolibre.com.mx/'+D(q)}]},
+  {n:'MercadoLibre (Mexico)',k:'buy',l:'pn',pnOnly:1,t:'Change the country on the site for others',u:q=>'https://listado.mercadolibre.com.mx/'+D(q)}]},
  {h:'China',copies:1,s:'Aftermarket parts and copies by other brands, not genuine Toyota or Nissan.',d:'',src:[
-  {n:'AliExpress',k:'ship',l:'pn',t:'Single items, ships to the UAE',u:q=>'https://www.aliexpress.com/w/wholesale-'+D(q)+'.html'},
-  {n:'Alibaba',k:'ads',l:'pn',t:'Factories. Ask for a quote; minimum orders apply',u:q=>'https://www.alibaba.com/trade/search?SearchText='+E(q)},
+  {n:'AliExpress',k:'ship',l:'pn',t:'Single items, ships to the UAE',u:q=>'https://www.aliexpress.com/w/wholesale-'+D(q)+'.html?catId=34'},
+  {n:'Alibaba',k:'ads',l:'pn',t:'Factories. Some sell single items, many want a minimum order',u:q=>'https://www.alibaba.com/trade/search?SearchText='+E(q)},
   {n:'Made-in-China',k:'ads',l:'pn',t:'Factories. Send an enquiry',u:q=>'https://www.made-in-china.com/multi-search/'+PL(q)+'/F1/1.html'}]},
  {h:'Search engines',k:'Search engines',s:'Photos and prices from everywhere, to check you have the right part.',d:'',src:[
   {n:'Google Shopping',k:'find',l:'en',t:'Compare prices across shops',u:q=>'https://www.google.com/search?tbm=shop&q='+E(q)},
@@ -332,12 +327,10 @@ function part(){
  return PARTS.find(p=>p.k.includes(z))||{en:v,ja:v,ar:v,de:v,t:'',free:1};
 }
 const typed=new Set(); // languages whose search words the buyer changed by hand
-const carName=()=>car().other?$('carOther').value.trim():car().en;
 function query(s){
  const n=pn(),l=s.l==='pn'?'en':s.l;
  // a part number goes to every site, unless the buyer wrote that language's words by hand
  if(n&&!typed.has(l))return n;
- if(s.l==='car')return carName();
  if(s.l==='part')return part().en||'';
  return $('w-'+l).value.trim();
 }
@@ -367,7 +360,7 @@ function render(){
   g.src.filter(s=>!(s.mk&&c.mk&&s.mk!==c.mk)&&!(s.only&&!c[s.only])&&!(gen&&s.used))
    .sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k)).forEach(s=>{
    const q=query(s);if(!q)return;
-   if(!np&&(s.pnOnly||s.l==='car')){if(!koff.has(s.k))later.push(s.n);return}
+   if(!np&&s.pnOnly){if(!koff.has(s.k))later.push(s.n);return}
    cnt[s.k]++;if(koff.has(s.k))return;
    const lg=q===np?'':{ja:'ja',ar:'ar',de:'de'}[s.l]||'',url=s.u(q);n++;
    const nt=[s.t,s.via&&'searched with Google'].filter(Boolean).join(' · ');
