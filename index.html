@@ -51,7 +51,7 @@ button:hover{background:var(--ink);color:var(--bg)}
 .grp h3 small{font:400 14px/1.3 Barlow,system-ui,sans-serif;color:var(--mute)}
 .rows{margin-top:6px;border-top:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.nm{font-weight:600}
+.nm{font-weight:600;font-size:17px}
 .q{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tags:empty{display:none}
@@ -62,21 +62,20 @@ button:hover{background:var(--ink);color:var(--bg)}
 a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;white-space:nowrap}
 a.go:hover{filter:brightness(1.08)}
 #q{font-size:18px;min-height:52px;border:2px solid var(--ink)}
-.big{font-size:17px;margin-top:0}
-.fh{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.big{font-size:17px}
 .filt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin:4px 0 12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .filt .lab{margin:0}.filt .chips{margin:0}.filt select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
 .steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0 0 22px;padding:0;font-weight:600}
 .steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);margin-right:7px;font-size:14px}
 .kind{font:600 13px/1 Barlow,system-ui,sans-serif;padding:4px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .kind.buy{color:var(--ok);background:var(--okbg)}.kind.ads{color:var(--ads);background:var(--adsbg)}.kind.find{color:var(--mute);border:1px solid var(--line)}
-.nm{font-size:17px}.nt{font-size:15px}
+.nt{font-size:15px}
 .gs{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.jump{display:none}
+a.jump{display:none}
 .empty{padding:18px 0;color:var(--mute);border-top:2px solid var(--ink)}.empty p{margin:0 0 6px}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.slip{position:static;max-height:none}.jump{display:flex;margin-top:14px}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.slip{position:static;max-height:none}a.jump{display:flex;margin-top:14px}}
 @media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}.filt{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -349,7 +348,7 @@ function warns(g,s,c,p){
  if(s.jp&&p.t.includes('o'))w.push('Buyee may refuse parts with oil or fuel');
  if(g.us&&!c.us)w.push('Not sold new in the US: few results');
  if(g.hard)w.push('Hard to buy and ship from');
- if(p.t.includes('c')&&!g.local)w.push('Needs a UAE conformity certificate to import');
+ if(p.t.includes('c')&&!g.local&&s.k!=='find')w.push('Needs a UAE conformity certificate to import');
  return w;
 }
 function render(){
@@ -393,7 +392,7 @@ function fill(){
   :p.t.includes('n')?'Wear part: buy it new, not used. A part number makes every search exact.'
   :p.t.includes('c')?'Importing this part needs a UAE conformity certificate. Buying in the UAE avoids that.':'';
  const u=new URLSearchParams();
- for(const[k,v]of[['q',qv()],['car',c.other?'':c.en],['cc',cc],['yr',$('yr').value.trim()],['ver',$('ver').value.trim()]])if(v)u.set(k,v);
+ for(const[k,v]of[['q',qv()],['car',c.other?co:c.en],['cc',cc],['yr',$('yr').value.trim()],['ver',$('ver').value.trim()]])if(v)u.set(k,v);
  try{history.replaceState(null,'',location.pathname+(String(u)?'?'+u:''))}catch(e){} // shortcut: fails in sandboxed previews, where sharing links is not possible anyway
  render();
 }
@@ -412,8 +411,10 @@ $('car').innerHTML=[...new Set(CARS.map(c=>c.g))].map(g=>`<optgroup label="${esc
 $('plist').innerHTML=PARTS.map(p=>`<option value="${esc(p.en)}">${esc(p.ar)}</option>`).join('');
 const off=new Set(),koff=new Set(['find']); // regions and kinds switched off in the results filters
 // a shared link restores its search
-const UP=new URLSearchParams(location.search),ci=CARS.findIndex(c=>c.en===(UP.get('car')||'Nissan Patrol Y61'));
-$('car').selectedIndex=ci<0?CARS.findIndex(c=>c.en==='Nissan Patrol Y61'):ci;
+const UP=new URLSearchParams(location.search),uc=UP.get('car')||'Nissan Patrol Y61',ci=CARS.findIndex(c=>c.en===uc);
+// a car name that is not in the list came from "Other car"
+$('car').selectedIndex=ci<0?CARS.findIndex(c=>c.other):ci;
+if(ci<0)$('carOther').value=uc;
 for(const id of['q','cc','yr','ver'])$(id).value=UP.get(id)||'';
 $('carMore').open=!!(UP.get('cc')||UP.get('yr')||UP.get('ver'));
 $('qual').innerHTML=QUAL.map(q=>`<option>${esc(q.n)}</option>`).join('');
