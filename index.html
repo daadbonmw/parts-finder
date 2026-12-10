@@ -202,8 +202,13 @@ const AR={
 'Shops on the map':'محلات على الخريطة','On the map':'على الخريطة',
 'Parts shops in the main UAE parts areas, many with no website. Call before you go.':'محلات قطع الغيار في أهم مناطق القطع في الإمارات، وكثير منها بدون موقع إلكتروني. اتصل قبل الذهاب.',
 'Al Quoz, Dubai':'القوز، دبي','Ras Al Khor, Dubai':'رأس الخور، دبي','Sharjah Industrial Area':'المنطقة الصناعية، الشارقة','Mussafah, Abu Dhabi':'مصفح، أبوظبي',
-'Performance shops in the UAE':'محلات الأداء في الإمارات','Performance UAE':'أداء في الإمارات',
-'Tuning shops with web stores. Most also fit the parts.':'محلات تعديل لها متاجر إلكترونية، وأغلبها يركّب القطع أيضًا.',
+'Performance and off-road shops in the UAE':'محلات الأداء والأوف رود في الإمارات','Specialists UAE':'متخصصون في الإمارات',
+'Tuning and 4x4 shops with web stores. Most also fit the parts.':'محلات تعديل وفورويل لها متاجر إلكترونية، وأغلبها يركّب القطع أيضًا.',
+'Al Quoz tuning and 4x4 store: Patrol, Land Cruiser, Mustang':'محل تعديل وفورويل في القوز: باترول، لاندكروزر، موستنق',
+'Al Quoz, HKS and tuning parts for Supra, GT-R, Mustang, Camaro':'القوز، قطع HKS وتعديل لسوبرا وGT-R وموستنق وكمارو',
+'Off-road gear for Land Cruiser, Patrol, Jeep, delivers in 1 to 3 days':'معدات أوف رود للاندكروزر والباترول والجيب، توصيل خلال 1 إلى 3 أيام',
+'Off-road parts for Jeep, Bronco, F-150 and Ram':'قطع أوف رود للجيب والبرونكو وF-150 والرام','Jeep off-road parts, free delivery':'قطع أوف رود للجيب، توصيل مجاني',
+'ARB bumpers, winches and lockers':'صدامات وونشات وقفل دفرنس ARB',
 'Superchargers, turbos, exhausts and tuning parts':'سوبر شارجر وتيربو وشكمانات وقطع تعديل',
 'Performance and off-road shops abroad':'محلات أداء وأوف رود في الخارج','Specialists abroad':'متخصصون في الخارج',
 'Big specialist stores. Check shipping to the UAE before you order.':'متاجر متخصصة كبيرة. تأكد من الشحن إلى الإمارات قبل الطلب.',
@@ -419,8 +424,14 @@ const GROUPS=[
   {n:'Ras Al Khor, Dubai',k:'visit',l:'map',u:q=>MAP(q+' Ras Al Khor Dubai')},
   {n:'Sharjah Industrial Area',k:'visit',l:'map',u:q=>MAP(q+' Sharjah Industrial Area')},
   {n:'Mussafah, Abu Dhabi',k:'visit',l:'map',u:q=>MAP(q+' Mussafah Abu Dhabi')}]},
- {h:'Performance shops in the UAE',k:'Performance UAE',top:1,local:1,pk:'p',s:'Tuning shops with web stores. Most also fit the parts.',d:'lhd',src:[
-  {n:'Pure Speed Performance (Dubai)',k:'ship',l:'en',t:'Superchargers, turbos, exhausts and tuning parts',u:q=>'https://psp.ae/?s='+E(q)+'&post_type=product'}]},
+ {h:'Performance and off-road shops in the UAE',k:'Specialists UAE',top:1,local:1,pk:'po',s:'Tuning and 4x4 shops with web stores. Most also fit the parts.',d:'lhd',src:[
+  {n:'Performance Motor Spares (Dubai)',k:'ship',l:'en',pk:'po',t:'Al Quoz tuning and 4x4 store: Patrol, Land Cruiser, Mustang',u:q=>'https://www.performance-me.com/search?q='+E(q)+'&type=product'},
+  {n:'Pure Speed Performance (Dubai)',k:'ship',l:'part',pk:'p',t:'Superchargers, turbos, exhausts and tuning parts',u:q=>'https://psp.ae/?s='+E(q)+'&post_type=product'},
+  {n:'Atomic Shop (Dubai)',k:'ship',l:'en',pk:'p',t:'Al Quoz, HKS and tuning parts for Supra, GT-R, Mustang, Camaro',u:q=>'https://atomic-shop.ae/search?q='+E(q)+'&type=product'},
+  {n:'Xtreme 4x4 (Dubai)',k:'ship',l:'en',pk:'o',t:'Off-road gear for Land Cruiser, Patrol, Jeep, delivers in 1 to 3 days',u:q=>'https://www.xtreme4x4.me/search?q='+E(q)+'&type=product'},
+  {n:'Ramy Automotive (Dubai)',k:'ship',l:'en',pk:'o',t:'Off-road parts for Jeep, Bronco, F-150 and Ram',u:q=>'https://www.ramyautomotive.com/catalogsearch/result/?q='+E(q)},
+  {n:'Radman (Dubai)',k:'ship',l:'part',pk:'o',mk:'d',t:'Jeep off-road parts, free delivery',u:q=>'https://radman.ae/?s='+E(q)+'&post_type=product'},
+  {n:'ARB Emirates (Mussafah, Dubai)',k:'ship',l:'part',pk:'o',t:'ARB bumpers, winches and lockers',u:q=>'https://arbemirates.com/en/search/'+E(q)}]},
  {h:'Performance and off-road shops abroad',k:'Specialists abroad',top:1,pk:'po',s:'Big specialist stores. Check shipping to the UAE before you order.',d:'',src:[
   {n:'Summit Racing (USA)',k:'buy',l:'en',t:'Huge US store for performance and off-road parts, ships worldwide',u:q=>'https://www.summitracing.com/search?keyword='+E(q)},
   {n:'AME Motorsport (Australia)',k:'buy',l:'en',t:'Supercharger and turbo kits, including Patrol and Land Cruiser',u:q=>'https://automodexpress.com/search?q='+E(q)+'&type=product'}]},
@@ -490,8 +501,8 @@ const MK={t:'Toyota',n:'Nissan',m:'Mitsubishi',f:'Ford',c:'Chevrolet GMC'};
 const mapQ=()=>{const c=car(),kd=$('kind').value;return kd==='p'?'car performance parts':kd==='o'?'4x4 off-road accessories':(MK[c.mk]||(c.mk?c.en.split(' ')[0]:'car'))+(part().t.includes('B')?' used spare parts':' spare parts')};
 // best places to start, by part number, kind of part, condition and car age; each name is a site above
 const best=(c,kd,np,nos,big)=>np?['Amayama','PartsOnClick','Megazip','RockAuto']
- :kd==='p'?['Pure Speed Performance (Dubai)','Al Quoz, Dubai','AME Motorsport (Australia)','Summit Racing (USA)']
- :kd==='o'?['Sharjah Industrial Area','Google: shops in the UAE','Summit Racing (USA)']
+ :kd==='p'?['Performance Motor Spares (Dubai)','Pure Speed Performance (Dubai)','Al Quoz, Dubai','Summit Racing (USA)']
+ :kd==='o'?['Xtreme 4x4 (Dubai)','Performance Motor Spares (Dubai)','Sharjah Industrial Area','Summit Racing (USA)']
  :big?['Ras Al Khor, Dubai','Sharjah Industrial Area','Dubizzle','Haraj (Saudi Arabia)']
  :nos||c.old?['Yahoo Auctions Japan','eBay USA','Haraj (Saudi Arabia)','Ras Al Khor, Dubai']
  :['Car Parts DXB','PartsOnClick','Google: shops in the UAE','Ras Al Khor, Dubai'];
