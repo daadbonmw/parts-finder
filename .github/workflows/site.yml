@@ -1,0 +1,26 @@
+name: Update site
+on: workflow_dispatch
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site -R "$GITHUB_REPOSITORY" -p site.zip
+          unzip -q site.zip -d s
+          tar -cf artifact.tar -C s .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-pages
+          path: artifact.tar
+          retention-days: 1
+      - id: d
+        uses: actions/deploy-pages@v5
